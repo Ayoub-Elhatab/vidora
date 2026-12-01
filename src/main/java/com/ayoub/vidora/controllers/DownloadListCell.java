@@ -31,6 +31,12 @@ public class DownloadListCell extends ListCell<DownloadItem> {
         this.controller.init(downloadService);
     }
 
+    /**
+     * Binds the reusable cell view to the item of this row.
+     *
+     * @param item the download to display, null for an empty row
+     * @param empty true when the row holds no item
+     */
     @Override
     protected void updateItem(DownloadItem item, boolean empty) {
         super.updateItem(item, empty);

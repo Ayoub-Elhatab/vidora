@@ -52,6 +52,12 @@ public class VidoraApplication extends Application {
         primaryStage.show();
     }
 
+    /**
+     * Sets the window icon, leaving the default one in place when the image
+     * cannot be read.
+     *
+     * @param stage the stage to decorate
+     */
     private void loadIcon(Stage stage) {
         try (InputStream iconStream = getClass().getResourceAsStream(APP_ICON)) {
             if (iconStream != null) {

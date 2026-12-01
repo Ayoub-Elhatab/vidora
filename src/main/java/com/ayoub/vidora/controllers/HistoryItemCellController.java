@@ -95,6 +95,13 @@ public class HistoryItemCellController {
         }
     }
 
+    /**
+     * Builds the secondary line of the cell: selection, size, date and a note
+     * when the file is no longer on disk.
+     *
+     * @param value the entry being displayed
+     * @return the text of the meta label
+     */
     private String buildMeta(HistoryEntry value) {
         StringBuilder meta = new StringBuilder();
         if (value.getSelection() != null) {
@@ -109,6 +116,11 @@ public class HistoryItemCellController {
         return meta.toString();
     }
 
+    /**
+     * Resolves the stored file path of the displayed entry.
+     *
+     * @return the path when the file still exists, null otherwise
+     */
     private Path resolvePath() {
         if (entry == null || entry.getFilePath() == null || entry.getFilePath().isBlank()) {
             return null;

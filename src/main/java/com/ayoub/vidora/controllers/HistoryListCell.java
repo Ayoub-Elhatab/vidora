@@ -30,6 +30,12 @@ public class HistoryListCell extends ListCell<HistoryEntry> {
         this.controller.init(historyService);
     }
 
+    /**
+     * Binds the reusable cell view to the entry of this row.
+     *
+     * @param item the history entry to display, null for an empty row
+     * @param empty true when the row holds no item
+     */
     @Override
     protected void updateItem(HistoryEntry item, boolean empty) {
         super.updateItem(item, empty);
