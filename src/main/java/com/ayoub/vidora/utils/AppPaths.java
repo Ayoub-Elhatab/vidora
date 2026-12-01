@@ -16,6 +16,9 @@ public final class AppPaths {
 
     private static final String CONFIG_DIRECTORY = ".vidora";
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private AppPaths() {
     }
 

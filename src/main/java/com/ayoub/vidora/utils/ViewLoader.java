@@ -14,6 +14,9 @@ import java.net.URL;
  */
 public final class ViewLoader {
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private ViewLoader() {
     }
 

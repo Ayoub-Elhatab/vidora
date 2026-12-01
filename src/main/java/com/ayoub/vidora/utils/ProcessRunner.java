@@ -22,6 +22,9 @@ import java.util.concurrent.TimeUnit;
  */
 public final class ProcessRunner {
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private ProcessRunner() {
     }
 
@@ -101,6 +104,14 @@ public final class ProcessRunner {
         }
     }
 
+    /**
+     * Starts a daemon thread that drains a process stream into a buffer, so a
+     * process writing a lot of output can never block.
+     *
+     * @param stream the stream to read
+     * @param target the buffer the lines are appended to
+     * @return the started reader thread
+     */
     private static Thread consume(InputStream stream, StringBuilder target) {
         Thread thread = new Thread(() -> {
             try (BufferedReader reader =

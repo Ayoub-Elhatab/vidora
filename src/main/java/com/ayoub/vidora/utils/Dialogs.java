@@ -14,6 +14,9 @@ import java.util.Optional;
  */
 public final class Dialogs {
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private Dialogs() {
     }
 
@@ -53,6 +56,14 @@ public final class Dialogs {
         return answer.isPresent() && answer.get() == ButtonType.OK;
     }
 
+    /**
+     * Builds and shows a modal dialog.
+     *
+     * @param type the dialog type
+     * @param title the window title
+     * @param header  the headline
+     * @param message the detailed message
+     */
     private static void show(Alert.AlertType type, String title, String header, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);

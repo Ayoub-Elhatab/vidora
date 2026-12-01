@@ -18,6 +18,9 @@ public final class FormatUtils {
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault());
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private FormatUtils() {
     }
 

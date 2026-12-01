@@ -11,6 +11,9 @@ package com.ayoub.vidora;
  */
 public final class Launcher {
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private Launcher() {
     }
 
