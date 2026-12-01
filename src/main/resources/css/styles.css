@@ -494,3 +494,85 @@
 .scroll-bar .thumb:hover {
     -fx-background-color: #9AA3B2;
 }
+
+/* ---------- Dialogs ---------- */
+
+.dialog-root {
+    -fx-background-color: transparent;
+}
+
+.dialog-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.26), 26, 0.08, 0, 7);
+}
+
+.dialog-close {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 6;
+    -fx-padding: 4 7 4 7;
+    -fx-cursor: hand;
+}
+
+.dialog-close .ikonli-font-icon {
+    -fx-icon-color: #94A3B8;
+}
+
+.dialog-close:hover {
+    -fx-background-color: -surface-alt;
+}
+
+.dialog-close:hover .ikonli-font-icon {
+    -fx-icon-color: -text;
+}
+
+.dialog-badge {
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-border-width: 1.5;
+}
+
+.dialog-badge-error {
+    -fx-background-color: #FEE2E2;
+    -fx-border-color: #F87171;
+}
+
+.dialog-badge-error .ikonli-font-icon {
+    -fx-icon-color: #DC2626;
+}
+
+.dialog-badge-info {
+    -fx-background-color: #DBEAFE;
+    -fx-border-color: #93C5FD;
+}
+
+.dialog-badge-info .ikonli-font-icon {
+    -fx-icon-color: -primary;
+}
+
+.dialog-badge-confirm {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #FCD34D;
+}
+
+.dialog-badge-confirm .ikonli-font-icon {
+    -fx-icon-color: #D97706;
+}
+
+.dialog-divider .line {
+    -fx-border-color: -border;
+    -fx-border-width: 0 1 0 0;
+}
+
+.dialog-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+}
+
+.dialog-message {
+    -fx-font-size: 15px;
+    -fx-text-fill: -text-secondary;
+}
