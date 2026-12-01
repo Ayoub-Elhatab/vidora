@@ -11,6 +11,8 @@ import javafx.beans.property.SimpleLongProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import lombok.Getter;
+
 import java.nio.file.Path;
 import java.util.UUID;
 
@@ -23,10 +25,12 @@ import java.util.UUID;
  */
 public class DownloadItem {
 
-    /** the unique identifier of this download **/
+    /** Unique identifier of this download. */
+    @Getter
     private final String id = UUID.randomUUID().toString();
 
-    /** the request this item was created from **/
+    /** Request this item was created from. */
+    @Getter
     private final DownloadRequest request;
 
     private final StringProperty title = new SimpleStringProperty();
@@ -49,14 +53,6 @@ public class DownloadItem {
     public DownloadItem(DownloadRequest request) {
         this.request = request;
         this.title.set(request.title());
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public DownloadRequest getRequest() {
-        return request;
     }
 
     public StringProperty titleProperty() {
