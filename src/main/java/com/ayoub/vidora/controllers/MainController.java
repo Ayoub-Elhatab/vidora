@@ -1,14 +1,15 @@
 package com.ayoub.vidora.controllers;
 
 
+import com.ayoub.vidora.AppContext;
 import com.ayoub.vidora.utils.BinaryLocator;
+import com.ayoub.vidora.utils.ViewLoader;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,8 +35,25 @@ public class MainController {
     private Parent historyView;
 
 
-    public void init() {
+    /**
+     * Loads the child views and starts the check of the external tools.
+     *
+     * @param context the application context holding every service
+     */
+    public void init(AppContext context) {
+        ViewLoader.Loaded<DownloadController> download = ViewLoader.load(DOWNLOAD_VIEW);
+        download.controller().init(context);
+        downloadView = download.root();
 
+        ViewLoader.Loaded<HistoryController> history = ViewLoader.load(HISTORY_VIEW);
+        history.controller().init(context);
+        historyView = history.root();
+
+        viewContainer.getChildren().setAll(downloadView);
+        markActive(downloadNavButton);
+
+        statusLabel.setText("Checking yt-dlp and FFmpeg...");
+        checkTools(context.getBinaryLocator());
     }
 
     /**
