@@ -8,6 +8,7 @@ import com.ayoub.vidora.utils.BinaryLocator;
 import com.ayoub.vidora.utils.ProcessRunner;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -20,19 +21,14 @@ import java.util.List;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@RequiredArgsConstructor
 public class VideoInfoService {
 
     private static final Duration TIMEOUT = Duration.ofSeconds(90);
 
+    /** Used to find the yt-dlp executable. */
     private final BinaryLocator binaryLocator;
     private final ObjectMapper mapper = new ObjectMapper();
-
-    /**
-     * @param binaryLocator used to find the yt-dlp executable
-     */
-    public VideoInfoService(BinaryLocator binaryLocator) {
-        this.binaryLocator = binaryLocator;
-    }
 
     /**
      * Fetches the metadata and the available formats of a video.

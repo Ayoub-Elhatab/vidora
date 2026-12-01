@@ -8,6 +8,8 @@ import com.ayoub.vidora.models.DownloadItem;
 import com.ayoub.vidora.utils.BinaryLocator;
 import com.ayoub.vidora.utils.ProcessRunner;
 import javafx.application.Platform;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -29,6 +31,7 @@ import java.util.function.Consumer;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@RequiredArgsConstructor
 public class DownloadJob implements Runnable {
 
     private static final String PROGRESS_PREFIX = "[VIDORA]";
@@ -40,25 +43,20 @@ public class DownloadJob implements Runnable {
     private static final String PRINT_TEMPLATE = "after_move:" + FILE_PREFIX + "%(filepath)s";
     private static final int ERROR_CONTEXT_LINES = 8;
 
+    /** Observable state this job updates, also the download it tracks. */
+    @Getter
     private final DownloadItem item;
+
+    /** Used to find yt-dlp and FFmpeg. */
     private final BinaryLocator binaryLocator;
+
+    /** Called on the JavaFX thread when the download succeeds. */
     private final Consumer<DownloadItem> onCompleted;
 
     private final Deque<String> recentOutput = new ArrayDeque<>();
     private volatile Process process;
     private volatile boolean cancelled;
     private Path resolvedFile;
-
-    /**
-     * @param item the observable state this job updates
-     * @param binaryLocator used to find yt-dlp and FFmpeg
-     * @param onCompleted called on the JavaFX thread when the download succeeds
-     */
-    public DownloadJob(DownloadItem item, BinaryLocator binaryLocator, Consumer<DownloadItem> onCompleted) {
-        this.item = item;
-        this.binaryLocator = binaryLocator;
-        this.onCompleted = onCompleted;
-    }
 
     /**
      * Requests cancellation and stops yt-dlp together with any FFmpeg process it
@@ -70,13 +68,6 @@ public class DownloadJob implements Runnable {
         if (process == null) {
             update(() -> item.setStatus(DownloadStatus.CANCELLED));
         }
-    }
-
-    /**
-     * @return the download tracked by this job
-     */
-    public DownloadItem getItem() {
-        return item;
     }
 
     @Override

@@ -7,6 +7,8 @@ import com.ayoub.vidora.models.DownloadItem;
 import com.ayoub.vidora.utils.BinaryLocator;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import lombok.Getter;
+import lombok.Setter;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -28,9 +30,14 @@ public class DownloadService {
 
     private final BinaryLocator binaryLocator;
     private final ExecutorService executor;
-    private final ObservableList<DownloadItem> items = FXCollections.observableArrayList();
     private final Map<String, DownloadJob> jobs = new ConcurrentHashMap<>();
 
+    /** Observable list of downloads, newest first. */
+    @Getter
+    private final ObservableList<DownloadItem> items = FXCollections.observableArrayList();
+
+    /** Called on the JavaFX thread once a download completes successfully. */
+    @Setter
     private Consumer<DownloadItem> onCompleted;
 
     /**
@@ -39,23 +46,6 @@ public class DownloadService {
     public DownloadService(BinaryLocator binaryLocator) {
         this.binaryLocator = binaryLocator;
         this.executor = Executors.newFixedThreadPool(MAX_CONCURRENT_DOWNLOADS, namedDaemonFactory());
-    }
-
-    /**
-     * Registers the callback invoked on the JavaFX thread once a download
-     * completes successfully.
-     *
-     * @param callback the callback, may be null
-     */
-    public void setOnCompleted(Consumer<DownloadItem> callback) {
-        this.onCompleted = callback;
-    }
-
-    /**
-     * @return the observable list of downloads, newest first
-     */
-    public ObservableList<DownloadItem> getItems() {
-        return items;
     }
 
     /**

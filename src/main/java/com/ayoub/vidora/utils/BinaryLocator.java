@@ -2,6 +2,7 @@ package com.ayoub.vidora.utils;
 
 
 import com.ayoub.vidora.services.SettingsService;
+import lombok.RequiredArgsConstructor;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -17,23 +18,18 @@ import java.util.List;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@RequiredArgsConstructor
 public class BinaryLocator {
 
     private static final String YT_DLP = "yt-dlp";
     private static final String FFMPEG = "ffmpeg";
     private static final Duration VERSION_TIMEOUT = Duration.ofSeconds(10);
 
+    /** Used to read the paths the user configured explicitly. */
     private final SettingsService settingsService;
 
     private volatile String ytDlpCommand;
     private volatile String ffmpegCommand;
-
-    /**
-     * @param settingsService used to read the explicitly configured paths
-     */
-    public BinaryLocator(SettingsService settingsService) {
-        this.settingsService = settingsService;
-    }
 
     /**
      * @return the command used to invoke yt-dlp

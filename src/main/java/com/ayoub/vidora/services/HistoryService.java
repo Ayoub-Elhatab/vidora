@@ -6,6 +6,7 @@ import com.ayoub.vidora.repositories.HistoryRepository;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import lombok.Getter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,9 @@ public class HistoryService {
     private static final int MAX_ENTRIES = 200;
 
     private final HistoryRepository repository;
+
+    /** Observable history, newest entry first. */
+    @Getter
     private final ObservableList<HistoryEntry> entries = FXCollections.observableArrayList();
 
     /**
@@ -32,13 +36,6 @@ public class HistoryService {
     public HistoryService(HistoryRepository repository) {
         this.repository = repository;
         this.entries.addAll(repository.loadAll());
-    }
-
-    /**
-     * @return the observable history, newest entry first
-     */
-    public ObservableList<HistoryEntry> getEntries() {
-        return entries;
     }
 
     /**
