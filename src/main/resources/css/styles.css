@@ -58,10 +58,11 @@
     -fx-text-fill: -text;
 }
 
-.nav-button {
+.sidebar .nav-button {
     -fx-background-color: transparent;
     -fx-background-radius: 7;
     -fx-border-color: transparent;
+    -fx-border-width: 0;
     -fx-border-radius: 7;
     -fx-text-fill: -text-secondary;
     -fx-font-size: 13px;
@@ -69,35 +70,35 @@
     -fx-cursor: hand;
 }
 
-.nav-button .ikonli-font-icon {
+.sidebar .nav-button .ikonli-font-icon {
     -fx-icon-color: #9AA3B2;
 }
 
-.nav-button:hover {
+.sidebar .nav-button:hover {
     -fx-background-color: -surface-alt;
     -fx-text-fill: -text;
 }
 
-.nav-button:hover .ikonli-font-icon {
+.sidebar .nav-button:hover .ikonli-font-icon {
     -fx-icon-color: -text;
 }
 
-.nav-button-active {
+.sidebar .nav-button-active {
     -fx-background-color: -primary-soft;
     -fx-text-fill: -primary;
     -fx-font-weight: bold;
 }
 
-.nav-button-active .ikonli-font-icon {
+.sidebar .nav-button-active .ikonli-font-icon {
     -fx-icon-color: -primary;
 }
 
-.nav-button-active:hover {
+.sidebar .nav-button-active:hover {
     -fx-background-color: -primary-soft;
     -fx-text-fill: -primary;
 }
 
-.nav-button-active:hover .ikonli-font-icon {
+.sidebar .nav-button-active:hover .ikonli-font-icon {
     -fx-icon-color: -primary;
 }
 
