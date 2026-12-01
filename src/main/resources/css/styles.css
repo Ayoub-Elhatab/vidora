@@ -1,0 +1,62 @@
+.root {
+    -primary: #2563EB;
+    -primary-hover: #1D4ED8;
+    -primary-pressed: #1E40AF;
+    -surface: #FFFFFF;
+    -surface-alt: #F9FAFB;
+    -border: #E5E7EB;
+    -border-strong: #D1D5DB;
+    -text: #1F2937;
+    -text-secondary: #6B7280;
+    -danger: #B91C1C;
+    -success: #15803D;
+
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -surface;
+    -fx-text-fill: -text;
+}
+
+.app-root {
+    -fx-background-color: -surface;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+    -fx-background-color: -surface;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 3;
+    -fx-border-color: transparent;
+    -fx-border-radius: 3;
+    -fx-text-fill: -text-secondary;
+    -fx-padding: 5 14 5 14;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: -surface-alt;
+    -fx-text-fill: -text;
+}
+
+.nav-button-active {
+    -fx-background-color: -surface-alt;
+    -fx-border-color: -border;
+    -fx-text-fill: -primary;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Content ---------- */
+.view-container {
+    -fx-background-color: -surface;
+}
