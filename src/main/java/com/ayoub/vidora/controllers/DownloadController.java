@@ -11,6 +11,7 @@ import com.ayoub.vidora.services.DownloadService;
 import com.ayoub.vidora.services.SettingsService;
 import com.ayoub.vidora.services.VideoInfoService;
 import com.ayoub.vidora.utils.Dialogs;
+import com.ayoub.vidora.utils.EmptyState;
 import com.ayoub.vidora.utils.FormatUtils;
 import com.ayoub.vidora.utils.UrlValidator;
 import javafx.concurrent.Task;
@@ -80,7 +81,7 @@ public class DownloadController {
         destinationField.setText(settingsService.resolveDownloadDirectory().toString());
 
         downloadList.setItems(downloadService.getItems());
-        downloadList.setPlaceholder(new Label("No downloads yet."));
+        downloadList.setPlaceholder(EmptyState.of("fas-download", "No downloads yet."));
         downloadList.setCellFactory(list -> new DownloadListCell(downloadService));
 
         urlField.setOnAction(event -> fetchVideoInfo());
