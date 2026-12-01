@@ -1,6 +1,7 @@
 package com.ayoub.vidora.models;
 
 
+import lombok.Getter;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -11,17 +12,42 @@ import java.util.List;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@Getter
 public class VideoInfo {
 
+    /** Video identifier. */
     private final String id;
+
+    /** Video title. */
     private final String title;
+
+    /** Channel or uploader name. */
     private final String channel;
+
+    /** Duration in seconds, 0 when unknown. */
     private final long durationSeconds;
+
+    /** Absolute thumbnail URL, null when the video has none. */
     private final String thumbnailUrl;
+
+    /** Canonical video URL. */
     private final String webpageUrl;
+
+    /** Streams reported by yt-dlp, never null. */
     private final List<VideoFormat> formats;
 
 
+    /**
+     * Creates an immutable video description.
+     *
+     * @param id video identifier
+     * @param title video title
+     * @param channel channel or uploader name
+     * @param durationSeconds duration in seconds, 0 when unknown
+     * @param thumbnailUrl absolute thumbnail URL, may be null
+     * @param webpageUrl canonical video URL
+     * @param formats available streams, null is treated as an empty list
+     */
     public VideoInfo(
             String id,
             String title,
@@ -37,34 +63,6 @@ public class VideoInfo {
         this.thumbnailUrl = thumbnailUrl;
         this.webpageUrl = webpageUrl;
         this.formats = formats == null ? List.of() : List.copyOf(formats);
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getChannel() {
-        return channel;
-    }
-
-    public long getDurationSeconds() {
-        return durationSeconds;
-    }
-
-    public String getThumbnailUrl() {
-        return thumbnailUrl;
-    }
-
-    public String getWebpageUrl() {
-        return webpageUrl;
-    }
-
-    public List<VideoFormat> getFormats() {
-        return formats;
     }
 
     /**
