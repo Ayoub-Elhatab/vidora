@@ -10,7 +10,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            styleClass="about-scroll" fitToWidth="true">
+            styleClass="about-scroll" fitToWidth="true" fitToHeight="true">
 
     <VBox styleClass="about-page" alignment="TOP_CENTER">
         <padding>
