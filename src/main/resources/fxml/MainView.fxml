@@ -9,42 +9,75 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.ayoub.vidora.controllers.MainController"
             styleClass="app-root">
 
-    <top>
-        <HBox styleClass="app-header" alignment="CENTER_LEFT" spacing="10">
+    <left>
+        <VBox styleClass="sidebar" spacing="4" minWidth="186" prefWidth="186">
             <padding>
-                <Insets top="10" right="16" bottom="10" left="16"/>
+                <Insets top="18" right="12" bottom="16" left="12"/>
             </padding>
-            <ImageView fitHeight="26" preserveRatio="true" smooth="true">
-                <image>
-                    <Image url="@../images/logo.png"/>
-                </image>
-            </ImageView>
-            <Label text="idora" styleClass="app-title"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="downloadNavButton" text="Download"
-                    styleClass="nav-button" onAction="#showDownloads"/>
-            <Button fx:id="historyNavButton" text="History"
-                    styleClass="nav-button" onAction="#showHistory"/>
-        </HBox>
-    </top>
+
+            <HBox styleClass="brand" alignment="CENTER_LEFT" spacing="8">
+                <padding>
+                    <Insets top="0" right="4" bottom="22" left="6"/>
+                </padding>
+                <ImageView fitHeight="30" preserveRatio="true" smooth="true">
+                    <image>
+                        <Image url="@../images/logo.png"/>
+                    </image>
+                </ImageView>
+                <Label text="idora" styleClass="brand-title"/>
+            </HBox>
+
+            <Button fx:id="downloadNavButton" text="Downloads" styleClass="nav-button"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" graphicTextGap="12"
+                    onAction="#showDownloads">
+                <graphic>
+                    <FontIcon iconLiteral="fas-download" iconSize="15"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="historyNavButton" text="History" styleClass="nav-button"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" graphicTextGap="12"
+                    onAction="#showHistory">
+                <graphic>
+                    <FontIcon iconLiteral="fas-history" iconSize="15"/>
+                </graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="aboutNavButton" text="About" styleClass="nav-button"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" graphicTextGap="12"
+                    onAction="#showAbout">
+                <graphic>
+                    <FontIcon iconLiteral="fas-info-circle" iconSize="15"/>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
 
     <center>
-        <StackPane fx:id="viewContainer" styleClass="view-container"/>
-    </center>
+        <VBox styleClass="main-area">
+            <!-- Only shown when yt-dlp or FFmpeg could not be found. -->
+            <HBox fx:id="warningBar" styleClass="warning-bar" alignment="CENTER_LEFT"
+                  spacing="10" visible="false" managed="false">
+                <padding>
+                    <Insets top="9" right="18" bottom="9" left="18"/>
+                </padding>
+                <FontIcon iconLiteral="fas-exclamation-triangle" iconSize="14"
+                          styleClass="warning-icon"/>
+                <Label fx:id="statusLabel" styleClass="warning-text" wrapText="true"/>
+            </HBox>
 
-    <bottom>
-        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="8">
-            <padding>
-                <Insets top="6" right="16" bottom="6" left="16"/>
-            </padding>
-            <Label fx:id="statusLabel" styleClass="status-text"/>
-        </HBox>
-    </bottom>
+            <StackPane fx:id="viewContainer" styleClass="view-container" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
 
 </BorderPane>
