@@ -31,6 +31,11 @@ public record QualityOption(String label, int height) {
         return new QualityOption(height + "p", height);
     }
 
+    /**
+     * Used by the combo box to render this option.
+     *
+     * @return the label of this option
+     */
     @Override
     public String toString() {
         return label;

@@ -33,6 +33,9 @@ public enum DownloadStatus {
         this.label = label;
     }
 
+    /**
+     * @return the text shown in the user interface
+     */
     public String getLabel() {
         return label;
     }

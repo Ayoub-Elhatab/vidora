@@ -34,18 +34,32 @@ public enum OutputFormat {
         this.audioOnly = audioOnly;
     }
 
+    /**
+     * @return the text shown in the format combo box
+     */
     public String getLabel() {
         return label;
     }
 
+    /**
+     * @return the file extension produced for this format
+     */
     public String getExtension() {
         return extension;
     }
 
+    /**
+     * @return true when only the audio track is kept
+     */
     public boolean isAudioOnly() {
         return audioOnly;
     }
 
+    /**
+     * Used by the combo box to render this constant.
+     *
+     * @return the label of this format
+     */
     @Override
     public String toString() {
         return label;
