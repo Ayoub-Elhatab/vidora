@@ -60,3 +60,268 @@
 .view-container {
     -fx-background-color: -surface;
 }
+
+.content-pane {
+    -fx-background-color: -surface;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+}
+
+.field-label {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+}
+
+.text-secondary {
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 12px;
+}
+
+.preview-box {
+    -fx-background-color: -surface-alt;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.preview-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+}
+
+/* ---------- Inputs ---------- */
+
+.text-field {
+    -fx-background-color: -surface;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 6 9 6 9;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: #9CA3AF;
+}
+
+.text-field:focused {
+    -fx-border-color: -primary;
+}
+
+.text-field:disabled,
+.text-field:readonly {
+    -fx-background-color: -surface-alt;
+    -fx-text-fill: -text-secondary;
+}
+
+.combo-box {
+    -fx-background-color: -surface;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 1 2 1 2;
+}
+
+.combo-box:focused {
+    -fx-border-color: -primary;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text;
+    -fx-padding: 4 6 4 6;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -surface;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+}
+
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -primary;
+    -fx-text-fill: white;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    -fx-background-color: -surface;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-text-fill: -text;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -surface-alt;
+}
+
+.button:pressed {
+    -fx-background-color: #F3F4F6;
+}
+
+.button:disabled {
+    -fx-opacity: 0.55;
+}
+
+.primary-button {
+    -fx-background-color: -primary;
+    -fx-border-color: -primary;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: -primary-hover;
+    -fx-border-color: -primary-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: -primary-pressed;
+    -fx-border-color: -primary-pressed;
+}
+
+.small-button {
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 12px;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -primary;
+    -fx-padding: 3 4 3 4;
+    -fx-font-size: 12px;
+}
+
+.link-button:hover {
+    -fx-background-color: transparent;
+    -fx-underline: true;
+}
+
+/* ---------- Lists ---------- */
+
+.item-list {
+    -fx-background-color: -surface;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.item-list .list-cell {
+    -fx-background-color: -surface;
+    -fx-padding: 0;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.item-list .list-cell:empty {
+    -fx-border-width: 0;
+}
+
+.item-list .list-cell:filled:selected,
+.item-list .list-cell:filled:hover {
+    -fx-background-color: -surface-alt;
+}
+
+.cell-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text;
+}
+
+.download-cell,
+.history-cell {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Status ---------- */
+
+.status-chip {
+    -fx-background-color: -surface-alt;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-border-radius: 2;
+    -fx-background-radius: 2;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-secondary;
+}
+
+.status-chip-active {
+    -fx-text-fill: -primary;
+    -fx-border-color: -primary;
+}
+
+.status-chip-done {
+    -fx-text-fill: -success;
+    -fx-border-color: #BBF7D0;
+}
+
+.status-chip-error {
+    -fx-text-fill: -danger;
+    -fx-border-color: #FECACA;
+}
+
+.text-error {
+    -fx-text-fill: -danger;
+}
+
+.progress-bar {
+    -fx-background-color: transparent;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #EFF2F6;
+    -fx-background-radius: 2;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -primary;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+
+/* ---------- Status bar ---------- */
+
+.status-bar {
+    -fx-background-color: -surface-alt;
+    -fx-border-color: -border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-text {
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Misc ---------- */
+
+.separator .line {
+    -fx-border-color: -border;
+    -fx-border-width: 1 0 0 0;
+}
+
+.scroll-bar {
+    -fx-background-color: -surface;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #D1D5DB;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #9CA3AF;
+}

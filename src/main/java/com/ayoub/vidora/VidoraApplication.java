@@ -8,7 +8,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
-
 import java.io.InputStream;
 import java.util.Objects;
 
@@ -16,12 +15,17 @@ import java.util.Objects;
  * Entry point of the Vidora desktop application.
  * <p>
  * Creates the application context, loads the main view and shows the primary stage.
+ *
+ * @author Ayoub Elhatab
+ * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
 public class VidoraApplication extends Application {
 
     private static final String MAIN_VIEW = "/fxml/MainView.fxml";
     private static final String STYLESHEET = "/css/styles.css";
     private static final String APP_ICON = "/images/app-icon.png";
+
+    private AppContext context;
 
     /**
      * Builds and displays the main window.
@@ -31,8 +35,10 @@ public class VidoraApplication extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
 
+        context = new AppContext();
+
         ViewLoader.Loaded<MainController> main = ViewLoader.load(MAIN_VIEW);
-        main.controller().init();
+        main.controller().init(context);
 
         Parent root = main.root();
         Scene scene = new Scene(root, 1000, 720);
@@ -53,6 +59,16 @@ public class VidoraApplication extends Application {
             }
         } catch (Exception ignored) {
             // The application remains usable without a window icon.
+        }
+    }
+
+    /**
+     * Releases background resources when the window is closed.
+     */
+    @Override
+    public void stop() {
+        if (context != null) {
+            context.shutdown();
         }
     }
 
