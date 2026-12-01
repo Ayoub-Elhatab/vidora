@@ -79,6 +79,10 @@ public class SettingsService {
         persist();
     }
 
+    /**
+     * Writes the settings to disk, ignoring write failures so a read-only
+     * configuration folder never blocks the user.
+     */
     private void persist() {
         try {
             repository.save(settings);

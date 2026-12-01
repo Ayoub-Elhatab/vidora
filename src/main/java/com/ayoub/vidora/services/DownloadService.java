@@ -116,6 +116,11 @@ public class DownloadService {
         }
     }
 
+    /**
+     * Forgets the finished job and forwards the item to the completion callback.
+     *
+     * @param item the download that just completed
+     */
     private void notifyCompleted(DownloadItem item) {
         jobs.remove(item.getId());
         if (onCompleted != null) {
@@ -123,6 +128,12 @@ public class DownloadService {
         }
     }
 
+    /**
+     * Builds the factory used by the download executor.
+     *
+     * @return a factory producing named daemon threads so they never keep the
+     *         application alive
+     */
     private ThreadFactory namedDaemonFactory() {
         return runnable -> {
             Thread thread = new Thread(runnable, "vidora-download");

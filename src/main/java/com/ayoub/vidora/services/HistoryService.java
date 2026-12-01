@@ -71,6 +71,10 @@ public class HistoryService {
         persist();
     }
 
+    /**
+     * Writes the current history to disk, ignoring write failures so the
+     * in-memory history stays usable.
+     */
     private void persist() {
         List<HistoryEntry> snapshot = new ArrayList<>(entries);
         try {
@@ -80,6 +84,12 @@ public class HistoryService {
         }
     }
 
+    /**
+     * Runs an action on the JavaFX Application Thread, immediately when the
+     * caller is already on it.
+     *
+     * @param action the action to run
+     */
     private void runOnFxThread(Runnable action) {
         if (Platform.isFxApplicationThread()) {
             action.run();

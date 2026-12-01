@@ -55,6 +55,13 @@ public class HistoryRepository {
         mapper.writeValue(file().toFile(), entries);
     }
 
+    /**
+     * Resolves the JSON file backing the history, creating the configuration
+     * directory when it does not exist yet.
+     *
+     * @return the absolute path of the file
+     * @throws IOException when the configuration directory cannot be created
+     */
     private Path file() throws IOException {
         return AppPaths.configDirectory().resolve(FILE_NAME);
     }

@@ -54,6 +54,13 @@ public class VideoInfoService {
         return parse(result.standardOutput());
     }
 
+    /**
+     * Parses the JSON document produced by {@code yt-dlp -J}.
+     *
+     * @param json the raw standard output of yt-dlp
+     * @return the video description it describes
+     * @throws IOException when the document is empty or not valid JSON
+     */
     private VideoInfo parse(String json) throws IOException {
         JsonNode root = mapper.readTree(json);
         if (root == null || root.isMissingNode()) {
@@ -70,6 +77,12 @@ public class VideoInfoService {
         return new VideoInfo(id, title, channel, duration, thumbnail, webpageUrl, parseFormats(root));
     }
 
+    /**
+     * Reads the {@code formats} array of the yt-dlp document.
+     *
+     * @param root the root node of the parsed document
+     * @return the streams declared by the video, empty when there are none
+     */
     private List<VideoFormat> parseFormats(JsonNode root) {
         List<VideoFormat> formats = new ArrayList<>();
         JsonNode formatsNode = root.path("formats");
@@ -93,6 +106,12 @@ public class VideoInfoService {
         return formats;
     }
 
+    /**
+     * Builds the message shown to the user when yt-dlp exits with an error.
+     *
+     * @param result the finished process and its captured output
+     * @return the last reported error line, or a message with the exit code
+     */
     private String describeFailure(ProcessResult result) {
         String error = result.errorOutput();
         if (error == null || error.isBlank()) {
@@ -107,6 +126,14 @@ public class VideoInfoService {
         return lines[lines.length - 1].strip();
     }
 
+    /**
+     * Reads a text field that may be absent or null.
+     *
+     * @param node the node holding the field
+     * @param field the field name
+     * @param fallback the value to return when the field is missing or null
+     * @return the field value, or the fallback
+     */
     private String text(JsonNode node, String field, String fallback) {
         return node.hasNonNull(field) ? node.get(field).asText() : fallback;
     }

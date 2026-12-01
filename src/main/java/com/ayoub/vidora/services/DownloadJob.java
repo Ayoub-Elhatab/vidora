@@ -70,6 +70,11 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Runs the download from start to finish on the calling worker thread.
+     * Every failure is reported through the {@link DownloadItem} instead of
+     * being thrown, so one failed download never stops the executor.
+     */
     @Override
     public void run() {
         if (cancelled) {
@@ -98,6 +103,12 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Reads the merged output of yt-dlp line by line until the process closes
+     * its stream.
+     *
+     * @throws IOException when the stream cannot be read
+     */
     private void readOutput() throws IOException {
         try (BufferedReader reader = ProcessRunner.outputReader(process)) {
             String line;
@@ -107,6 +118,12 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Dispatches one line of yt-dlp output: progress, the final file path, or
+     * ordinary log output kept for error reporting.
+     *
+     * @param line the line as printed by yt-dlp, without its line separator
+     */
     private void handleLine(String line) {
         if (line.startsWith(PROGRESS_PREFIX)) {
             handleProgress(line.substring(PROGRESS_PREFIX.length()));
@@ -131,6 +148,12 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Parses one progress line and publishes it to the download item.
+     *
+     * @param payload the part of the line after the Vidora progress prefix,
+     *                fields separated by semicolons
+     */
     private void handleProgress(String payload) {
         String[] parts = payload.split(";", -1);
         if (parts.length < 5) {
@@ -159,6 +182,11 @@ public class DownloadJob implements Runnable {
         });
     }
 
+    /**
+     * Moves the download to its final state once yt-dlp exited.
+     *
+     * @param exitCode the exit code reported by yt-dlp
+     */
     private void finish(int exitCode) {
         if (cancelled) {
             update(() -> {
@@ -192,6 +220,11 @@ public class DownloadJob implements Runnable {
         });
     }
 
+    /**
+     * Marks the download as failed and shows the reason in the list.
+     *
+     * @param message the message to display, a default is used when it is blank
+     */
     private void fail(String message) {
         update(() -> {
             item.setStatus(DownloadStatus.FAILED);
@@ -202,6 +235,12 @@ public class DownloadJob implements Runnable {
         });
     }
 
+    /**
+     * Builds the yt-dlp command line for the selected quality and format,
+     * including the templates Vidora parses progress and the output path from.
+     *
+     * @return the command and its arguments
+     */
     private List<String> buildCommand() {
         DownloadRequest request = item.getRequest();
         OutputFormat format = request.outputFormat();
@@ -236,6 +275,13 @@ public class DownloadJob implements Runnable {
         return command;
     }
 
+    /**
+     * Builds the yt-dlp format selector for a video download.
+     *
+     * @param maxHeight maximum vertical resolution, 0 for the best available
+     * @param extension extension of the chosen output container
+     * @return the expression passed to the yt-dlp {@code -f} option
+     */
     private String videoSelector(int maxHeight, String extension) {
         if (maxHeight <= 0) {
             return "bestvideo*+bestaudio/best";
@@ -249,6 +295,12 @@ public class DownloadJob implements Runnable {
         return "bestvideo*" + limit + "+bestaudio/best" + limit;
     }
 
+    /**
+     * Recovers the output path from ordinary yt-dlp log lines, used when the
+     * installed version does not support the print template.
+     *
+     * @param line the line as printed by yt-dlp
+     */
     private void rememberFallbackFile(String line) {
         if (resolvedFile != null) {
             return;
@@ -263,6 +315,11 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Keeps the last log lines so a failure can be explained to the user.
+     *
+     * @param line the line as printed by yt-dlp, blank lines are ignored
+     */
     private void rememberOutput(String line) {
         if (line.isBlank()) {
             return;
@@ -273,6 +330,12 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Picks the most useful message out of the last yt-dlp log lines.
+     *
+     * @param exitCode the exit code, used when no log line is available
+     * @return the message to show in the download list
+     */
     private String extractError(int exitCode) {
         for (String line : recentOutput) {
             if (line.contains("ERROR")) {
@@ -285,6 +348,12 @@ public class DownloadJob implements Runnable {
         return "yt-dlp exited with code " + exitCode + ".";
     }
 
+    /**
+     * Reads the size of the downloaded file.
+     *
+     * @param file the file produced by yt-dlp, may be null
+     * @return the size in bytes, or -1 when it cannot be read
+     */
     private long sizeOf(Path file) {
         if (file == null) {
             return -1;
@@ -296,6 +365,12 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Parses a progress field that yt-dlp may report as {@code NA}.
+     *
+     * @param value the raw field value
+     * @return the parsed number, or -1 when the field is not a number
+     */
     private long parseLong(String value) {
         try {
             return Long.parseLong(value.strip());
@@ -304,6 +379,12 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Parses a decimal progress field that yt-dlp may report as {@code NA}.
+     *
+     * @param value the raw field value
+     * @return the parsed number, or -1 when the field is not a number
+     */
     private double parseDouble(String value) {
         try {
             return Double.parseDouble(value.strip());
@@ -312,6 +393,11 @@ public class DownloadJob implements Runnable {
         }
     }
 
+    /**
+     * Publishes a change of the download item on the JavaFX Application Thread.
+     *
+     * @param action the mutation to apply to the item
+     */
     private void update(Runnable action) {
         Platform.runLater(action);
     }
