@@ -5,12 +5,12 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
@@ -18,25 +18,31 @@
       styleClass="content-pane" spacing="14">
 
     <padding>
-        <Insets top="16" right="18" bottom="16" left="18"/>
+        <Insets top="18" right="20" bottom="18" left="20"/>
     </padding>
 
     <!-- URL input -->
-    <VBox spacing="6">
-        <Label text="Video URL" styleClass="field-label"/>
-        <HBox spacing="8">
-            <TextField fx:id="urlField" HBox.hgrow="ALWAYS"
-                       promptText="https://www.youtube.com/watch?v=..."/>
-            <Button fx:id="fetchButton" text="Fetch" styleClass="primary-button"
-                    minWidth="92" onAction="#fetchVideoInfo"/>
-        </HBox>
-    </VBox>
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="10">
+        <FontIcon iconLiteral="fas-download" iconSize="18" styleClass="page-icon"/>
+        <Label text="Video URL" styleClass="page-title"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="urlField" HBox.hgrow="ALWAYS"
+                   promptText="https://www.youtube.com/watch?v=..."/>
+        <Button fx:id="fetchButton" text="Fetch" styleClass="primary-button"
+                minWidth="112" graphicTextGap="8" onAction="#fetchVideoInfo">
+            <graphic>
+                <FontIcon iconLiteral="fas-search" iconSize="13"/>
+            </graphic>
+        </Button>
+    </HBox>
 
     <!-- Video preview -->
-    <HBox fx:id="previewBox" styleClass="preview-box" spacing="14"
-          visible="false" managed="false">
+    <HBox fx:id="previewBox" styleClass="card, preview-box" spacing="14"
+          visible="false" managed="false" alignment="CENTER_LEFT">
         <padding>
-            <Insets top="12" right="12" bottom="12" left="12"/>
+            <Insets top="12" right="14" bottom="12" left="14"/>
         </padding>
         <ImageView fx:id="thumbnailView" fitWidth="176" fitHeight="99"
                    preserveRatio="true" smooth="true"/>
@@ -48,36 +54,52 @@
     </HBox>
 
     <!-- Options -->
-    <VBox spacing="10">
-        <HBox spacing="10" alignment="CENTER_LEFT">
-            <Label text="Quality" styleClass="field-label" minWidth="64"/>
-            <ComboBox fx:id="qualityCombo" prefWidth="190"/>
-            <Label text="Format" styleClass="field-label" minWidth="52"/>
-            <ComboBox fx:id="formatCombo" prefWidth="190"/>
-            <Region HBox.hgrow="ALWAYS"/>
-        </HBox>
+    <HBox styleClass="card, options-card" spacing="10" alignment="CENTER_LEFT">
+        <padding>
+            <Insets top="12" right="14" bottom="12" left="14"/>
+        </padding>
 
-        <HBox spacing="10" alignment="CENTER_LEFT">
-            <Label text="Save to" styleClass="field-label" minWidth="64"/>
-            <TextField fx:id="destinationField" editable="false" HBox.hgrow="ALWAYS"/>
-            <Button text="Browse" minWidth="92" onAction="#chooseDestination"/>
-        </HBox>
+        <Label text="Quality:" styleClass="field-label"/>
+        <ComboBox fx:id="qualityCombo" prefWidth="156"/>
 
-        <HBox alignment="CENTER_RIGHT">
-            <Button fx:id="downloadButton" text="Download" styleClass="primary-button"
-                    minWidth="140" disable="true" onAction="#startDownload"/>
-        </HBox>
-    </VBox>
+        <Label text="Format:" styleClass="field-label"/>
+        <ComboBox fx:id="formatCombo" prefWidth="156"/>
 
-    <Separator/>
+        <Label text="Save to:" styleClass="field-label"/>
+        <TextField fx:id="destinationField" editable="false" minWidth="140" HBox.hgrow="ALWAYS"/>
 
-    <!-- Download manager -->
-    <HBox alignment="CENTER_LEFT" spacing="8">
-        <Label text="Downloads" styleClass="section-title"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Clear finished" styleClass="link-button" onAction="#clearFinished"/>
+        <Button text="Browse" graphicTextGap="8" onAction="#chooseDestination">
+            <graphic>
+                <FontIcon iconLiteral="fas-folder-open" iconSize="13"/>
+            </graphic>
+        </Button>
+
+        <Button fx:id="downloadButton" text="Download" styleClass="primary-button"
+                minWidth="132" disable="true" graphicTextGap="8" onAction="#startDownload">
+            <graphic>
+                <FontIcon iconLiteral="fas-download" iconSize="13"/>
+            </graphic>
+        </Button>
     </HBox>
 
-    <ListView fx:id="downloadList" VBox.vgrow="ALWAYS" styleClass="item-list"/>
+    <!-- Download manager -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+        <HBox styleClass="card-header" alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="11" right="14" bottom="11" left="14"/>
+            </padding>
+            <FontIcon iconLiteral="fas-list-ul" iconSize="15" styleClass="card-icon"/>
+            <Label text="Downloads" styleClass="card-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Clear finished" styleClass="link-button" graphicTextGap="6"
+                    onAction="#clearFinished">
+                <graphic>
+                    <FontIcon iconLiteral="fas-trash-alt" iconSize="12"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <ListView fx:id="downloadList" VBox.vgrow="ALWAYS" styleClass="item-list"/>
+    </VBox>
 
 </VBox>
