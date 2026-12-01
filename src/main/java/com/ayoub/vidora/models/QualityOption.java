@@ -4,7 +4,7 @@ package com.ayoub.vidora.models;
 /**
  * An entry of the quality combo box.
  *
- * @param label  text shown to the user
+ * @param label text shown to the user
  * @param height maximum vertical resolution, 0 means "best available"
  *
  * @author Ayoub Elhatab
