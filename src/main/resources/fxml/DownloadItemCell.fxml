@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ayoub.vidora.controllers.DownloadItemCellController"
+      styleClass="download-cell" spacing="7">
+
+    <padding>
+        <Insets top="10" right="12" bottom="10" left="12"/>
+    </padding>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label fx:id="titleLabel" styleClass="cell-title" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" styleClass="status-chip"/>
+        <Button fx:id="openButton" text="Open" styleClass="small-button" onAction="#openFile"/>
+        <Button fx:id="folderButton" text="Folder" styleClass="small-button" onAction="#openFolder"/>
+        <Button fx:id="cancelButton" text="Cancel" styleClass="small-button" onAction="#cancel"/>
+        <Button fx:id="removeButton" text="Remove" styleClass="small-button" onAction="#remove"/>
+    </HBox>
+
+    <ProgressBar fx:id="progressBar" maxWidth="Infinity" prefHeight="8"/>
+
+    <HBox spacing="6" alignment="CENTER_LEFT">
+        <Label fx:id="detailLabel" styleClass="text-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="selectionLabel" styleClass="text-secondary"/>
+    </HBox>
+
+</VBox>

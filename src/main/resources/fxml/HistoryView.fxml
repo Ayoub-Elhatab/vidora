@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ayoub.vidora.controllers.HistoryController"
+      styleClass="content-pane" spacing="12">
+
+    <padding>
+        <Insets top="16" right="18" bottom="16" left="18"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Download history" styleClass="section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Clear history" styleClass="link-button" onAction="#clearHistory"/>
+    </HBox>
+
+    <Separator/>
+
+    <ListView fx:id="historyList" VBox.vgrow="ALWAYS" styleClass="item-list"/>
+
+</VBox>
