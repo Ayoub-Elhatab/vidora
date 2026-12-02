@@ -51,6 +51,13 @@ public class SettingsRepository {
         mapper.writeValue(file().toFile(), settings);
     }
 
+    /**
+     * Resolves the JSON file backing the settings, creating the configuration
+     * directory when it does not exist yet.
+     *
+     * @return the absolute path of the file
+     * @throws IOException when the configuration directory cannot be created
+     */
     private Path file() throws IOException {
         return AppPaths.configDirectory().resolve(FILE_NAME);
     }

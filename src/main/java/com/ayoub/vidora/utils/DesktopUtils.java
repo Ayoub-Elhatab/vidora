@@ -16,6 +16,9 @@ import java.util.List;
  */
 public final class DesktopUtils {
 
+    /**
+     * Utility class, not meant to be instantiated.
+     */
     private DesktopUtils() {
     }
 
@@ -59,6 +62,12 @@ public final class DesktopUtils {
         throw new IOException("Opening folders is not supported on this system.");
     }
 
+    /**
+     * Checks that a file is still on disk before trying to open it.
+     *
+     * @param file the file to check, may be null
+     * @throws IOException when the file is null or no longer exists
+     */
     private static void requireExisting(Path file) throws IOException {
         if (file == null || !Files.exists(file)) {
             throw new IOException("The file no longer exists on disk.");

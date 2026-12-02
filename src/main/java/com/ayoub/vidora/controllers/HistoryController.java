@@ -5,8 +5,8 @@ import com.ayoub.vidora.AppContext;
 import com.ayoub.vidora.models.HistoryEntry;
 import com.ayoub.vidora.services.HistoryService;
 import com.ayoub.vidora.utils.Dialogs;
+import com.ayoub.vidora.utils.EmptyState;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
 /**
@@ -30,7 +30,7 @@ public class HistoryController {
     public void init(AppContext context) {
         this.historyService = context.getHistoryService();
         historyList.setItems(historyService.getEntries());
-        historyList.setPlaceholder(new Label("No downloads recorded yet."));
+        historyList.setPlaceholder(EmptyState.of("fas-history", "No downloads recorded yet."));
         historyList.setCellFactory(list -> new HistoryListCell(historyService));
     }
 

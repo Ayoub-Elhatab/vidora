@@ -2,6 +2,7 @@ package com.ayoub.vidora.utils;
 
 
 import com.ayoub.vidora.services.SettingsService;
+import lombok.RequiredArgsConstructor;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -17,23 +18,18 @@ import java.util.List;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@RequiredArgsConstructor
 public class BinaryLocator {
 
     private static final String YT_DLP = "yt-dlp";
     private static final String FFMPEG = "ffmpeg";
     private static final Duration VERSION_TIMEOUT = Duration.ofSeconds(10);
 
+    /** Used to read the paths the user configured explicitly. */
     private final SettingsService settingsService;
 
     private volatile String ytDlpCommand;
     private volatile String ffmpegCommand;
-
-    /**
-     * @param settingsService used to read the explicitly configured paths
-     */
-    public BinaryLocator(SettingsService settingsService) {
-        this.settingsService = settingsService;
-    }
 
     /**
      * @return the command used to invoke yt-dlp
@@ -82,6 +78,15 @@ public class BinaryLocator {
         ffmpegCommand = null;
     }
 
+    /**
+     * Resolves an executable from the configured path, the bundled {@code bin}
+     * directory or the system PATH.
+     *
+     * @param name base name of the executable, without extension
+     * @param configuredPath path stored in the settings, may be null or blank
+     * @return an absolute path when the executable was found, otherwise the bare
+     *         name so the operating system can still resolve it
+     */
     private String resolve(String name, String configuredPath) {
         if (configuredPath != null && !configuredPath.isBlank()) {
             Path candidate = Paths.get(configuredPath);
@@ -100,6 +105,12 @@ public class BinaryLocator {
         return fromPath != null ? fromPath : name;
     }
 
+    /**
+     * Looks for an executable in every directory of the PATH variable.
+     *
+     * @param executable file name to look for, extension included on Windows
+     * @return the absolute path of the first match, or null when there is none
+     */
     private String searchSystemPath(String executable) {
         String pathVariable = System.getenv("PATH");
         if (pathVariable == null) {
@@ -117,6 +128,12 @@ public class BinaryLocator {
         return null;
     }
 
+    /**
+     * Runs a version command and reports whether it succeeded.
+     *
+     * @param command the command and its arguments
+     * @return true when the process exited with code zero
+     */
     private boolean canExecute(List<String> command) {
         try {
             return ProcessRunner.run(command, VERSION_TIMEOUT).isSuccess();

@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <HBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
@@ -12,16 +13,34 @@
       styleClass="history-cell" spacing="10" alignment="CENTER_LEFT">
 
     <padding>
-        <Insets top="10" right="12" bottom="10" left="12"/>
+        <Insets top="11" right="14" bottom="11" left="14"/>
     </padding>
+
+    <FontIcon iconLiteral="fas-film" iconSize="16" styleClass="history-icon"/>
 
     <VBox spacing="3" HBox.hgrow="ALWAYS" maxWidth="Infinity">
         <Label fx:id="titleLabel" styleClass="cell-title" maxWidth="Infinity"/>
         <Label fx:id="metaLabel" styleClass="text-secondary"/>
     </VBox>
 
-    <Button fx:id="openButton" text="Open" styleClass="small-button" onAction="#openFile"/>
-    <Button fx:id="folderButton" text="Folder" styleClass="small-button" onAction="#openFolder"/>
-    <Button text="Remove" styleClass="small-button" onAction="#remove"/>
+    <Button fx:id="openButton" text="Open" styleClass="small-button"
+            graphicTextGap="6" onAction="#openFile">
+        <graphic>
+            <FontIcon iconLiteral="fas-play" iconSize="11"/>
+        </graphic>
+    </Button>
+
+    <Button fx:id="folderButton" text="Folder" styleClass="small-button"
+            graphicTextGap="6" onAction="#openFolder">
+        <graphic>
+            <FontIcon iconLiteral="fas-folder-open" iconSize="11"/>
+        </graphic>
+    </Button>
+
+    <Button text="Remove" styleClass="small-button" graphicTextGap="6" onAction="#remove">
+        <graphic>
+            <FontIcon iconLiteral="fas-trash-alt" iconSize="11"/>
+        </graphic>
+    </Button>
 
 </HBox>

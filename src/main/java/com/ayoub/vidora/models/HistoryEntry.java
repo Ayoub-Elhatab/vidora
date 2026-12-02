@@ -2,6 +2,9 @@ package com.ayoub.vidora.models;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import java.nio.file.Path;
 
 /**
@@ -11,21 +14,29 @@ import java.nio.file.Path;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@Getter
+@Setter
+@NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class HistoryEntry {
 
+    /** Video title. */
     private String title;
-    private String url;
-    private String filePath;
-    private String selection;
-    private long fileSize;
-    private long completedAt;
 
-    /**
-     * Required by Jackson.
-     */
-    public HistoryEntry() {
-    }
+    /** Source video URL. */
+    private String url;
+
+    /** Absolute path of the downloaded file, null when it is unknown. */
+    private String filePath;
+
+    /** Format and quality chosen by the user, for example {@code MP4 1080p}. */
+    private String selection;
+
+    /** File size in bytes, -1 when unknown. */
+    private long fileSize;
+
+    /** Completion timestamp in epoch milliseconds. */
+    private long completedAt;
 
     /**
      * Builds a history entry from a finished download.
@@ -44,53 +55,4 @@ public class HistoryEntry {
         entry.setCompletedAt(System.currentTimeMillis());
         return entry;
     }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getUrl() {
-        return url;
-    }
-
-    public void setUrl(String url) {
-        this.url = url;
-    }
-
-    public String getFilePath() {
-        return filePath;
-    }
-
-    public void setFilePath(String filePath) {
-        this.filePath = filePath;
-    }
-
-    public String getSelection() {
-        return selection;
-    }
-
-    public void setSelection(String selection) {
-        this.selection = selection;
-    }
-
-    public long getFileSize() {
-        return fileSize;
-    }
-
-    public void setFileSize(long fileSize) {
-        this.fileSize = fileSize;
-    }
-
-    public long getCompletedAt() {
-        return completedAt;
-    }
-
-    public void setCompletedAt(long completedAt) {
-        this.completedAt = completedAt;
-    }
 }
-

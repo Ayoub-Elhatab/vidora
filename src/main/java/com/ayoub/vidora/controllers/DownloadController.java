@@ -11,6 +11,7 @@ import com.ayoub.vidora.services.DownloadService;
 import com.ayoub.vidora.services.SettingsService;
 import com.ayoub.vidora.services.VideoInfoService;
 import com.ayoub.vidora.utils.Dialogs;
+import com.ayoub.vidora.utils.EmptyState;
 import com.ayoub.vidora.utils.FormatUtils;
 import com.ayoub.vidora.utils.UrlValidator;
 import javafx.concurrent.Task;
@@ -80,12 +81,18 @@ public class DownloadController {
         destinationField.setText(settingsService.resolveDownloadDirectory().toString());
 
         downloadList.setItems(downloadService.getItems());
-        downloadList.setPlaceholder(new Label("No downloads yet."));
+        downloadList.setPlaceholder(EmptyState.of("fas-download", "No downloads yet."));
         downloadList.setCellFactory(list -> new DownloadListCell(downloadService));
 
         urlField.setOnAction(event -> fetchVideoInfo());
     }
 
+    /**
+     * Disables the quality combo box for audio only formats, where the video
+     * resolution has no meaning.
+     *
+     * @param format the format currently selected, may be null
+     */
     private void applyFormat(OutputFormat format) {
         boolean audioOnly = format != null && format.isAudioOnly();
         qualityCombo.setDisable(audioOnly);
@@ -125,12 +132,23 @@ public class DownloadController {
         worker.start();
     }
 
+    /**
+     * Locks the URL field and the fetch button while a lookup is running.
+     *
+     * @param fetching true while yt-dlp is being queried
+     */
     private void setFetching(boolean fetching) {
         fetchButton.setDisable(fetching);
         fetchButton.setText(fetching ? "Fetching..." : "Fetch");
         urlField.setDisable(fetching);
     }
 
+    /**
+     * Fills the preview, rebuilds the quality list from the formats the video
+     * offers and enables the download button.
+     *
+     * @param info the metadata returned by yt-dlp
+     */
     private void showVideo(VideoInfo info) {
         currentVideo = info;
 
@@ -150,6 +168,12 @@ public class DownloadController {
         downloadButton.setDisable(false);
     }
 
+    /**
+     * Loads the thumbnail in the background, clearing the image view when the
+     * video has no thumbnail.
+     *
+     * @param url the absolute thumbnail URL, may be null or blank
+     */
     private void loadThumbnail(String url) {
         if (url == null || url.isBlank()) {
             thumbnailView.setImage(null);

@@ -6,6 +6,7 @@ import com.ayoub.vidora.repositories.HistoryRepository;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import lombok.Getter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,9 @@ public class HistoryService {
     private static final int MAX_ENTRIES = 200;
 
     private final HistoryRepository repository;
+
+    /** Observable history, newest entry first. */
+    @Getter
     private final ObservableList<HistoryEntry> entries = FXCollections.observableArrayList();
 
     /**
@@ -32,13 +36,6 @@ public class HistoryService {
     public HistoryService(HistoryRepository repository) {
         this.repository = repository;
         this.entries.addAll(repository.loadAll());
-    }
-
-    /**
-     * @return the observable history, newest entry first
-     */
-    public ObservableList<HistoryEntry> getEntries() {
-        return entries;
     }
 
     /**
@@ -74,6 +71,10 @@ public class HistoryService {
         persist();
     }
 
+    /**
+     * Writes the current history to disk, ignoring write failures so the
+     * in-memory history stays usable.
+     */
     private void persist() {
         List<HistoryEntry> snapshot = new ArrayList<>(entries);
         try {
@@ -83,6 +84,12 @@ public class HistoryService {
         }
     }
 
+    /**
+     * Runs an action on the JavaFX Application Thread, immediately when the
+     * caller is already on it.
+     *
+     * @param action the action to run
+     */
     private void runOnFxThread(Runnable action) {
         if (Platform.isFxApplicationThread()) {
             action.run();

@@ -9,6 +9,7 @@ import com.ayoub.vidora.services.HistoryService;
 import com.ayoub.vidora.services.SettingsService;
 import com.ayoub.vidora.services.VideoInfoService;
 import com.ayoub.vidora.utils.BinaryLocator;
+import lombok.Getter;
 
 /**
  * Holds the single instance of every service used by the application and wires
@@ -18,12 +19,22 @@ import com.ayoub.vidora.utils.BinaryLocator;
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
+@Getter
 public class AppContext {
 
+    /** Reads and stores the user settings. */
     private final SettingsService settingsService;
+
+    /** Holds the download history shown by the history view. */
     private final HistoryService historyService;
+
+    /** Locates the yt-dlp and FFmpeg executables. */
     private final BinaryLocator binaryLocator;
+
+    /** Reads video metadata with yt-dlp. */
     private final VideoInfoService videoInfoService;
+
+    /** Runs and tracks the downloads. */
     private final DownloadService downloadService;
 
     /**
@@ -38,43 +49,13 @@ public class AppContext {
         this.downloadService.setOnCompleted(this::recordInHistory);
     }
 
+    /**
+     * Appends a finished download to the history.
+     *
+     * @param item the download that just completed
+     */
     private void recordInHistory(DownloadItem item) {
         historyService.add(HistoryEntry.of(item));
-    }
-
-    /**
-     * @return the settings service
-     */
-    public SettingsService getSettingsService() {
-        return settingsService;
-    }
-
-    /**
-     * @return the download history service
-     */
-    public HistoryService getHistoryService() {
-        return historyService;
-    }
-
-    /**
-     * @return the locator for the yt-dlp and FFmpeg executables
-     */
-    public BinaryLocator getBinaryLocator() {
-        return binaryLocator;
-    }
-
-    /**
-     * @return the service used to read video metadata
-     */
-    public VideoInfoService getVideoInfoService() {
-        return videoInfoService;
-    }
-
-    /**
-     * @return the service that runs and tracks downloads
-     */
-    public DownloadService getDownloadService() {
-        return downloadService;
     }
 
     /**

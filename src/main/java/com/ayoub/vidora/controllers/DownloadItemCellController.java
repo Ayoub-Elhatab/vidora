@@ -69,6 +69,7 @@ public class DownloadItemCellController {
         detailLabel.textProperty().bind(Bindings.createStringBinding(
                 () -> buildDetail(value),
                 value.statusProperty(),
+                value.progressProperty(),
                 value.downloadedBytesProperty(),
                 value.totalBytesProperty(),
                 value.speedProperty(),
@@ -157,6 +158,13 @@ public class DownloadItemCellController {
     private final ChangeListener<DownloadStatus> statusListener =
             (observable, previous, current) -> applyStatusStyle(current);
 
+    /**
+     * Builds the secondary line of the cell for the current status: queue
+     * position, percentage and transfer figures, final size or error message.
+     *
+     * @param value the download being displayed
+     * @return the text of the detail label
+     */
     private String buildDetail(DownloadItem value) {
         DownloadStatus status = value.getStatus();
         if (status == DownloadStatus.FAILED) {
@@ -176,12 +184,18 @@ public class DownloadItemCellController {
             String size = FormatUtils.formatBytes(value.getTotalBytes());
             return path == null ? size : size + "  ·  " + path;
         }
-        return FormatUtils.formatBytes(value.downloadedBytesProperty().get())
+        return FormatUtils.formatPercent(value.progressProperty().get())
+                + "  ·  " + FormatUtils.formatBytes(value.downloadedBytesProperty().get())
                 + " of " + FormatUtils.formatBytes(value.getTotalBytes())
                 + "  ·  " + FormatUtils.formatSpeed(value.speedProperty().get())
                 + "  ·  ETA " + FormatUtils.formatDuration(value.etaProperty().get());
     }
 
+    /**
+     * Colours the status chip and the detail label to match the status.
+     *
+     * @param status the status to render, null clears the styling
+     */
     private void applyStatusStyle(DownloadStatus status) {
         statusLabel.getStyleClass().removeAll(CHIP_ACTIVE, CHIP_DONE, CHIP_ERROR);
         detailLabel.getStyleClass().remove(TEXT_ERROR);
@@ -202,11 +216,23 @@ public class DownloadItemCellController {
         }
     }
 
+    /**
+     * Shows a button only while a condition holds, and removes it from the
+     * layout when it is hidden.
+     *
+     * @param node the button to control
+     * @param condition the condition the visibility follows
+     */
     private void bindVisibility(Node node, BooleanBinding condition) {
         node.visibleProperty().bind(condition);
         node.managedProperty().bind(condition);
     }
 
+    /**
+     * Releases the visibility bindings of a button so the cell can be reused.
+     *
+     * @param node the button to release
+     */
     private void unbindVisibility(Node node) {
         node.visibleProperty().unbind();
         node.managedProperty().unbind();
