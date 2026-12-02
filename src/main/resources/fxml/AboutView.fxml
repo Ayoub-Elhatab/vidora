@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            styleClass="about-scroll" fitToWidth="true" fitToHeight="true">
+
+    <VBox styleClass="about-page" alignment="TOP_CENTER">
+        <padding>
+            <Insets top="24" right="20" bottom="24" left="20"/>
+        </padding>
+
+        <VBox styleClass="card, about-card" alignment="CENTER" spacing="8" maxWidth="640">
+            <padding>
+                <Insets top="30" right="34" bottom="26" left="34"/>
+            </padding>
+
+            <ImageView fitHeight="78" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/app-icon.png"/>
+                </image>
+            </ImageView>
+
+            <Label text="Vidora" styleClass="about-title"/>
+            <Label text="Version 1.0.0" styleClass="about-version"/>
+            <Label text="A simple and modern video downloader for your desktop."
+                   styleClass="about-tagline" wrapText="true"/>
+
+            <Separator>
+                <VBox.margin>
+                    <Insets top="18" bottom="14"/>
+                </VBox.margin>
+            </Separator>
+
+            <VBox spacing="8" alignment="TOP_LEFT" maxWidth="Infinity">
+                <Label text="About Vidora" styleClass="about-section"/>
+                <Label styleClass="about-text" wrapText="true"
+                       text="Vidora makes downloading videos simple. Paste a video URL, choose your preferred quality and format, and download directly to your computer."/>
+
+                <Label text="Features" styleClass="about-section">
+                    <VBox.margin>
+                        <Insets top="10"/>
+                    </VBox.margin>
+                </Label>
+                <Label text="•  Video downloads in MP4, MKV and WebM" styleClass="about-bullet"/>
+                <Label text="•  Audio only downloads in MP3 and M4A" styleClass="about-bullet"/>
+                <Label text="•  Quality selection from the formats the video offers" styleClass="about-bullet"/>
+                <Label text="•  Multiple downloads with progress, speed and cancellation" styleClass="about-bullet"/>
+                <Label text="•  Download history" styleClass="about-bullet"/>
+                <Label text="•  Custom download location" styleClass="about-bullet"/>
+
+                <Label text="Powered by" styleClass="about-section">
+                    <VBox.margin>
+                        <Insets top="10"/>
+                    </VBox.margin>
+                </Label>
+                <Label text="•  yt-dlp" styleClass="about-bullet"/>
+                <Label text="•  FFmpeg" styleClass="about-bullet"/>
+            </VBox>
+
+            <Separator>
+                <VBox.margin>
+                    <Insets top="20" bottom="12"/>
+                </VBox.margin>
+            </Separator>
+
+            <Label text="© 2026 Vidora. All rights reserved." styleClass="about-footer"/>
+        </VBox>
+    </VBox>
+
+</ScrollPane>
