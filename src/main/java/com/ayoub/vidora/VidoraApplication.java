@@ -7,6 +7,7 @@ import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import java.io.InputStream;
 import java.util.Objects;
@@ -24,6 +25,7 @@ public class VidoraApplication extends Application {
     private static final String MAIN_VIEW = "/fxml/MainView.fxml";
     private static final String STYLESHEET = "/css/styles.css";
     private static final String APP_ICON = "/images/app-icon.png";
+    private static final String BRAND_FONT = "/fonts/Caveat-Bold.ttf";
 
     private AppContext context;
 
@@ -34,7 +36,7 @@ public class VidoraApplication extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-
+        loadFonts();
         context = new AppContext();
 
         ViewLoader.Loaded<MainController> main = ViewLoader.load(MAIN_VIEW);
@@ -50,6 +52,20 @@ public class VidoraApplication extends Application {
         primaryStage.setMinHeight(790);
         loadIcon(primaryStage);
         primaryStage.show();
+    }
+
+    /**
+     * Registers the bundled brand font so the stylesheet can reference it by
+     * family name. JavaFX CSS cannot load font files on its own.
+     */
+    private void loadFonts() {
+        try (InputStream fontStream = getClass().getResourceAsStream(BRAND_FONT)) {
+            if (fontStream != null) {
+                Font.loadFont(fontStream, 30);
+            }
+        } catch (Exception ignored) {
+            // The brand label falls back to the default font.
+        }
     }
 
     /**
