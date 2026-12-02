@@ -35,12 +35,11 @@ import java.util.function.Consumer;
 public class DownloadJob implements Runnable {
 
     private static final String PROGRESS_PREFIX = "[VIDORA]";
-    private static final String FILE_PREFIX = "[VIDORA-FILE]";
+
     private static final String PROGRESS_TEMPLATE = "download:" + PROGRESS_PREFIX
             + "%(progress.downloaded_bytes)s;%(progress.total_bytes)s;"
             + "%(progress.total_bytes_estimate)s;%(progress.speed)s;%(progress.eta)s";
 
-    private static final String PRINT_TEMPLATE = "after_move:" + FILE_PREFIX + "%(filepath)s";
     private static final int ERROR_CONTEXT_LINES = 8;
 
     /** Observable state this job updates, also the download it tracks. */
@@ -119,18 +118,14 @@ public class DownloadJob implements Runnable {
     }
 
     /**
-     * Dispatches one line of yt-dlp output: progress, the final file path, or
-     * ordinary log output kept for error reporting.
+     * Dispatches one line of yt-dlp output: progress, or ordinary log output
+     * kept for the output path, the processing status and error reporting.
      *
      * @param line the line as printed by yt-dlp, without its line separator
      */
     private void handleLine(String line) {
         if (line.startsWith(PROGRESS_PREFIX)) {
             handleProgress(line.substring(PROGRESS_PREFIX.length()));
-            return;
-        }
-        if (line.startsWith(FILE_PREFIX)) {
-            resolvedFile = Paths.get(line.substring(FILE_PREFIX.length()).strip());
             return;
         }
 
@@ -254,7 +249,8 @@ public class DownloadJob implements Runnable {
                 "--no-color",
                 "--newline",
                 "--no-simulate",
-                "--print", PRINT_TEMPLATE,
+                "--no-quiet",
+                "--progress",
                 "--progress-template", PROGRESS_TEMPLATE,
                 "--ffmpeg-location", binaryLocator.ffmpeg(),
                 "-o", outputTemplate));
@@ -296,22 +292,25 @@ public class DownloadJob implements Runnable {
     }
 
     /**
-     * Recovers the output path from ordinary yt-dlp log lines, used when the
-     * installed version does not support the print template.
+     * Tracks the output path from the yt-dlp log lines. A merge or an audio
+     * extraction replaces the per stream destination reported earlier, because
+     * that one names a temporary stream file and not the final output.
      *
      * @param line the line as printed by yt-dlp
      */
     private void rememberFallbackFile(String line) {
-        if (resolvedFile != null) {
-            return;
-        }
-        if (line.startsWith("[download] Destination: ")) {
-            resolvedFile = Paths.get(line.substring("[download] Destination: ".length()).strip());
-        } else if (line.startsWith("[ExtractAudio] Destination: ")) {
-            resolvedFile = Paths.get(line.substring("[ExtractAudio] Destination: ".length()).strip());
-        } else if (line.startsWith("[Merger] Merging formats into ")) {
+        if (line.startsWith("[Merger] Merging formats into ")) {
             String value = line.substring("[Merger] Merging formats into ".length()).strip();
             resolvedFile = Paths.get(value.replace("\"", ""));
+        } else if (line.startsWith("[ExtractAudio] Destination: ")) {
+            resolvedFile = Paths.get(line.substring("[ExtractAudio] Destination: ".length()).strip());
+        } else if (resolvedFile == null && line.startsWith("[download] Destination: ")) {
+            resolvedFile = Paths.get(line.substring("[download] Destination: ".length()).strip());
+        } else if (resolvedFile == null && line.startsWith("[download] ")
+                && line.endsWith(" has already been downloaded")) {
+            String value = line.substring("[download] ".length(),
+                    line.length() - " has already been downloaded".length());
+            resolvedFile = Paths.get(value.strip());
         }
     }
 

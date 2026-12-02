@@ -41,13 +41,13 @@ public class VidoraApplication extends Application {
         main.controller().init(context);
 
         Parent root = main.root();
-        Scene scene = new Scene(root, 1000, 720);
+        Scene scene = new Scene(root);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource(STYLESHEET)).toExternalForm());
 
         primaryStage.setTitle("Vidora");
         primaryStage.setScene(scene);
-        primaryStage.setMinWidth(900);
-        primaryStage.setMinHeight(640);
+        primaryStage.setMinWidth(1200);
+        primaryStage.setMinHeight(790);
         loadIcon(primaryStage);
         primaryStage.show();
     }

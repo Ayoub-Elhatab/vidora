@@ -85,4 +85,17 @@ public final class FormatUtils {
     public static String formatTimestamp(long epochMilli) {
         return TIMESTAMP_FORMAT.format(Instant.ofEpochMilli(epochMilli));
     }
+
+    /**
+     * Formats a progress ratio as a percentage.
+     *
+     * @param ratio the progress between 0 and 1, negative when unknown
+     * @return a string such as {@code 42.5%}, or {@code --} when unknown
+     */
+    public static String formatPercent(double ratio) {
+        if (ratio < 0) {
+            return "--";
+        }
+        return String.format(Locale.US, "%.1f%%", Math.min(ratio, 1) * 100);
+    }
 }

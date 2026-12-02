@@ -69,6 +69,7 @@ public class DownloadItemCellController {
         detailLabel.textProperty().bind(Bindings.createStringBinding(
                 () -> buildDetail(value),
                 value.statusProperty(),
+                value.progressProperty(),
                 value.downloadedBytesProperty(),
                 value.totalBytesProperty(),
                 value.speedProperty(),
@@ -159,7 +160,7 @@ public class DownloadItemCellController {
 
     /**
      * Builds the secondary line of the cell for the current status: queue
-     * position, transfer figures, final size or error message.
+     * position, percentage and transfer figures, final size or error message.
      *
      * @param value the download being displayed
      * @return the text of the detail label
@@ -183,7 +184,8 @@ public class DownloadItemCellController {
             String size = FormatUtils.formatBytes(value.getTotalBytes());
             return path == null ? size : size + "  ·  " + path;
         }
-        return FormatUtils.formatBytes(value.downloadedBytesProperty().get())
+        return FormatUtils.formatPercent(value.progressProperty().get())
+                + "  ·  " + FormatUtils.formatBytes(value.downloadedBytesProperty().get())
                 + " of " + FormatUtils.formatBytes(value.getTotalBytes())
                 + "  ·  " + FormatUtils.formatSpeed(value.speedProperty().get())
                 + "  ·  ETA " + FormatUtils.formatDuration(value.etaProperty().get());
