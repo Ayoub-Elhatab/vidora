@@ -104,13 +104,21 @@ public class DownloadController {
     @FXML
     private void fetchVideoInfo() {
         String url = urlField.getText() == null ? "" : urlField.getText().trim();
-        if (!UrlValidator.isValidYouTubeUrl(url)) {
-            Dialogs.error("Invalid URL", "Enter a valid YouTube video URL.");
+        if (!UrlValidator.isSupportedUrl(url)) {
+            Dialogs.error("Invalid URL",
+                    "Enter a video URL starting with http or https, for example a YouTube, "
+                            + "TikTok, Instagram or X link.");
             return;
         }
 
         setFetching(true);
         Task<VideoInfo> task = new Task<>() {
+            /**
+             * Runs the yt-dlp metadata lookup off the JavaFX thread.
+             *
+             * @return the parsed video information
+             * @throws Exception when yt-dlp fails or its output cannot be read
+             */
             @Override
             protected VideoInfo call() throws Exception {
                 return videoInfoService.fetch(url);
@@ -154,8 +162,13 @@ public class DownloadController {
 
         videoTitleLabel.setText(info.getTitle());
         channelLabel.setText(info.getChannel());
-        durationLabel.setText("Duration " + FormatUtils.formatDuration(info.getDurationSeconds()));
         loadThumbnail(info.getThumbnailUrl());
+
+        // Several sites report no duration, the label is hidden rather than showing 00:00.
+        boolean hasDuration = info.getDurationSeconds() > 0;
+        durationLabel.setText("Duration " + FormatUtils.formatDuration(info.getDurationSeconds()));
+        durationLabel.setVisible(hasDuration);
+        durationLabel.setManaged(hasDuration);
 
         List<QualityOption> options = new ArrayList<>();
         options.add(QualityOption.best());

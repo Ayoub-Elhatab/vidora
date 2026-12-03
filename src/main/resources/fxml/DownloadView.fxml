@@ -29,7 +29,7 @@
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <TextField fx:id="urlField" HBox.hgrow="ALWAYS"
-                   promptText="https://www.youtube.com/watch?v=..."/>
+                   promptText="Paste a video link - YouTube, TikTok, Instagram, X and many more"/>
         <Button fx:id="fetchButton" text="Fetch" styleClass="primary-button"
                 minWidth="112" graphicTextGap="8" onAction="#fetchVideoInfo">
             <graphic>

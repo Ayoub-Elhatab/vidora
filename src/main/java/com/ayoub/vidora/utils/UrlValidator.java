@@ -1,20 +1,21 @@
 package com.ayoub.vidora.utils;
 
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 /**
- * Validates YouTube URLs entered by the user.
+ * Checks that the text entered by the user looks like a media URL.
+ * <p>
+ * Which sites are actually supported is decided by yt-dlp, which covers a
+ * thousand or so of them. This class only rejects input that cannot be a URL at
+ * all, so the user gets an immediate answer instead of waiting for a process to
+ * fail.
  *
  * @author Ayoub Elhatab
  * LinkedIn: <a href="https://www.linkedin.com/in/ayoub-elhatab/">Ayoub Elhatab</a>
  */
 public final class UrlValidator {
-
-    private static final Pattern YOUTUBE_PATTERN = Pattern.compile(
-            "^(?:https?://)?(?:www\\.|m\\.)?(?:youtube\\.com/(?:watch\\?(?:.*&)?v=|shorts/|live/|embed/)"
-                    + "([A-Za-z0-9_-]{11})|youtu\\.be/([A-Za-z0-9_-]{11}))(?:[?&#].*)?$");
 
     /**
      * Utility class, not meant to be instantiated.
@@ -23,29 +24,39 @@ public final class UrlValidator {
     }
 
     /**
-     * Checks that the given text is a YouTube video URL.
+     * Checks that the given text is an http or https URL carrying a host.
      *
      * @param url the text entered by the user
-     * @return true when the URL points to a single YouTube video
+     * @return true when yt-dlp can be asked about it
      */
-    public static boolean isValidYouTubeUrl(String url) {
-        return extractVideoId(url) != null;
+    public static boolean isSupportedUrl(String url) {
+        return host(url) != null;
     }
 
     /**
-     * Extracts the eleven character video identifier from a YouTube URL.
+     * Extracts the host of a media URL, without any {@code www.} prefix.
      *
      * @param url the text entered by the user
-     * @return the video identifier, or null when the URL is not recognised
+     * @return the host, for example {@code tiktok.com}, or null when the text is
+     *         not an http or https URL
      */
-    public static String extractVideoId(String url) {
+    public static String host(String url) {
         if (url == null || url.isBlank()) {
             return null;
         }
-        Matcher matcher = YOUTUBE_PATTERN.matcher(url.trim());
-        if (!matcher.matches()) {
+        try {
+            URI uri = new URI(url.trim());
+            String scheme = uri.getScheme();
+            String host = uri.getHost();
+            if (host == null || scheme == null) {
+                return null;
+            }
+            if (!scheme.equalsIgnoreCase("http") && !scheme.equalsIgnoreCase("https")) {
+                return null;
+            }
+            return host.startsWith("www.") ? host.substring(4) : host;
+        } catch (URISyntaxException ex) {
             return null;
         }
-        return matcher.group(1) != null ? matcher.group(1) : matcher.group(2);
     }
 }

@@ -273,6 +273,10 @@ public class DownloadJob implements Runnable {
 
     /**
      * Builds the yt-dlp format selector for a video download.
+     * <p>
+     * The selector always ends in a plain {@code best} fallback: sites such as
+     * TikTok or Instagram often publish a single vertical format that no height
+     * cap matches, and yt-dlp fails outright rather than picking something else.
      *
      * @param maxHeight maximum vertical resolution, 0 for the best available
      * @param extension extension of the chosen output container
@@ -286,9 +290,10 @@ public class DownloadJob implements Runnable {
         if ("mp4".equals(extension)) {
             return "bestvideo*" + limit + "[ext=mp4]+bestaudio[ext=m4a]"
                     + "/bestvideo*" + limit + "+bestaudio"
-                    + "/best" + limit;
+                    + "/best" + limit
+                    + "/best";
         }
-        return "bestvideo*" + limit + "+bestaudio/best" + limit;
+        return "bestvideo*" + limit + "+bestaudio/best" + limit + "/best";
     }
 
     /**
