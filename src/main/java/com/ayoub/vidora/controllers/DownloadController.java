@@ -6,6 +6,7 @@ import com.ayoub.vidora.dtos.DownloadRequest;
 import com.ayoub.vidora.enums.OutputFormat;
 import com.ayoub.vidora.models.DownloadItem;
 import com.ayoub.vidora.models.QualityOption;
+import com.ayoub.vidora.models.VideoFormat;
 import com.ayoub.vidora.models.VideoInfo;
 import com.ayoub.vidora.services.DownloadService;
 import com.ayoub.vidora.services.SettingsService;
@@ -153,11 +154,19 @@ public class DownloadController {
 
     /**
      * Fills the preview, rebuilds the quality list from the formats the video
-     * offers and enables the download button.
+     * offers and enables the download button. Links that carry no video track,
+     * such as photo posts, are refused instead.
      *
      * @param info the metadata returned by yt-dlp
      */
     private void showVideo(VideoInfo info) {
+        boolean hasVideo = info.getFormats().stream().anyMatch(VideoFormat::hasVideo);
+        if (!hasVideo) {
+            Dialogs.error("No video in this link",
+                    "Vidora downloads video and audio. This link appears to contain only images.");
+            return;
+        }
+
         currentVideo = info;
 
         videoTitleLabel.setText(info.getTitle());
