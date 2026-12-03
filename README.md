@@ -93,6 +93,19 @@ vidora/
 
 ---
 
+## Troubleshooting
+
+**Downloads time out, especially TikTok.** Some ISPs use NAT64, which the
+backend yt-dlp uses for TikTok cannot fall back from. Disable IPv6 on your
+network adapter: **Win+R** → `ncpa.cpl` → right-click your adapter →
+**Properties** → untick **Internet Protocol Version 6 (TCP/IPv6)** → OK, then
+reconnect.
+
+**A site stopped working.** Replace `yt-dlp` with the latest release — extractors
+break whenever a site changes, and TikTok and Instagram break often.
+
+---
+
 ## Packaging
 
 Build the shaded jar:
