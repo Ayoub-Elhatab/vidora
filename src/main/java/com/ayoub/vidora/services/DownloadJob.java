@@ -251,9 +251,14 @@ public class DownloadJob implements Runnable {
                 "--no-simulate",
                 "--no-quiet",
                 "--progress",
-                // yt-dlp drops characters its output encoding cannot represent,
-                // which corrupts the file path Vidora parses back out.
+                /* yt-dlp drops characters its output encoding cannot represent,
+                which corrupts the file path Vidora parses back out */
                 "--encoding", "utf-8",
+
+                /* Only deno is enabled by default, so node has to be added
+                explicitly to solve the YouTube JS challenge */
+                "--js-runtimes", "node",
+
                 "--progress-template", PROGRESS_TEMPLATE,
                 "--ffmpeg-location", binaryLocator.ffmpeg(),
                 "-o", outputTemplate));

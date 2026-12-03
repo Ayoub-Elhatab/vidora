@@ -46,6 +46,7 @@ public class VideoInfoService {
                 "--no-warnings",
                 "--no-color",
                 "--encoding", "utf-8",
+                "--js-runtimes", "node",
                 url);
 
         ProcessResult result = ProcessRunner.run(command, TIMEOUT);

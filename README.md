@@ -41,7 +41,9 @@
 
 - JDK 17 or newer
 - Maven 3.8 or newer
-- `yt-dlp` and `ffmpeg` reachable by the application
+- yt-dlp and FFmpeg (see below)
+- [Node.js](https://nodejs.org) or [Deno](https://deno.com) — required for YouTube,
+  which serves a JavaScript challenge that yt-dlp has to solve
 
 ### Getting the tools
 
@@ -94,6 +96,15 @@ vidora/
 ---
 
 ## Troubleshooting
+
+**YouTube downloads fail with `HTTP Error 403: Forbidden`.** YouTube serves a
+JavaScript challenge that yt-dlp must solve to sign the media URLs. Install
+[Node.js](https://nodejs.org) or [Deno](https://deno.com) and make sure it is on
+your PATH, then restart Vidora. Check it is detected with:
+
+```bash
+yt-dlp -v <any youtube url> 2>&1 | findstr "JS runtimes"
+```
 
 **Downloads time out, especially TikTok.** Some ISPs use NAT64, which the
 backend yt-dlp uses for TikTok cannot fall back from. Disable IPv6 on your
