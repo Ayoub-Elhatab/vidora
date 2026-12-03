@@ -7,9 +7,12 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.layout.HBox?>
 
 <ScrollPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ayoub.vidora.controllers.AboutController"
             styleClass="about-scroll" fitToWidth="true" fitToHeight="true">
 
     <VBox styleClass="about-page" alignment="TOP_CENTER">
@@ -17,7 +20,7 @@
             <Insets top="24" right="20" bottom="24" left="20"/>
         </padding>
 
-        <VBox styleClass="card, about-card" alignment="CENTER" spacing="8" maxWidth="640">
+        <VBox styleClass="card, about-card" alignment="CENTER" spacing="8" maxWidth="900">
             <padding>
                 <Insets top="30" right="34" bottom="26" left="34"/>
             </padding>
@@ -32,6 +35,8 @@
             <Label text="Version 1.0.0" styleClass="about-version"/>
             <Label text="A simple and modern video downloader for your desktop."
                    styleClass="about-tagline" wrapText="true"/>
+            <Label text="YouTube, TikTok, Instagram, X and a thousand more sites."
+                   styleClass="about-tagline" wrapText="true"/>
 
             <Separator>
                 <VBox.margin>
@@ -42,13 +47,15 @@
             <VBox spacing="8" alignment="TOP_LEFT" maxWidth="Infinity">
                 <Label text="About Vidora" styleClass="about-section"/>
                 <Label styleClass="about-text" wrapText="true"
-                       text="Vidora makes downloading videos simple. Paste a video URL, choose your preferred quality and format, and download directly to your computer."/>
+                       text="Vidora makes downloading videos simple. Paste a link from YouTube, TikTok, Instagram, X or any other site yt-dlp supports."/>
+                <Label styleClass="about-text" text="choose your preferred quality and format, and download directly to your computer." />
 
                 <Label text="Features" styleClass="about-section">
                     <VBox.margin>
                         <Insets top="10"/>
                     </VBox.margin>
                 </Label>
+                <Label text="•  Downloads from YouTube, TikTok, Instagram, X and more" styleClass="about-bullet"/>
                 <Label text="•  Video downloads in MP4, MKV and WebM" styleClass="about-bullet"/>
                 <Label text="•  Audio only downloads in MP3 and M4A" styleClass="about-bullet"/>
                 <Label text="•  Quality selection from the formats the video offers" styleClass="about-bullet"/>
@@ -63,6 +70,33 @@
                 </Label>
                 <Label text="•  yt-dlp" styleClass="about-bullet"/>
                 <Label text="•  FFmpeg" styleClass="about-bullet"/>
+
+                <Label text="Required tools" styleClass="about-section">
+                    <VBox.margin>
+                        <Insets top="10"/>
+                    </VBox.margin>
+                </Label>
+                <Label styleClass="about-text" wrapText="true"
+                       text="Vidora ships without yt-dlp and FFmpeg, so you always run the version you choose. Download them once :"/>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="•  yt-dlp:  " styleClass="about-bullet"/>
+                    <Hyperlink text="https://github.com/yt-dlp/yt-dlp/releases/latest"
+                               styleClass="about-link" focusTraversable="false"
+                               onAction="#openLink"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="•  FFmpeg:  " styleClass="about-bullet"/>
+                    <Hyperlink text="https://ffmpeg.org/download.html"
+                               styleClass="about-link" focusTraversable="false"
+                               onAction="#openLink"/>
+                </HBox>
+                <Label styleClass="about-text" wrapText="true"
+                       text="Put both on your PATH, or write their full paths in the settings file inside your user folder, .vidora/settings.json :"/>
+                <Label styleClass="about-bullet" wrapText="true">
+                    <text>{ "ytDlpPath" : "/path/to/yt-dlp", "ffmpegPath" : "/path/to/ffmpeg" }</text>
+                </Label>
+                <Label styleClass="about-text" wrapText="true"
+                       text="Sites change often. If a download stops working, replace yt-dlp with the latest release before anything else."/>
             </VBox>
 
             <Separator>

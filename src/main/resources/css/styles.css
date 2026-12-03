@@ -456,7 +456,7 @@
 }
 
 .about-text {
-    -fx-font-size: 15px;
+    -fx-font-size: 14px;
     -fx-text-fill: -text-secondary;
 }
 
@@ -464,6 +464,26 @@
     -fx-font-size: 14px;
     -fx-text-fill: -text-secondary;
     -fx-padding: 0 0 0 8;
+}
+
+.about-link {
+    -fx-text-fill: -primary;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+.about-link:hover,
+.about-link:visited:hover {
+    -fx-underline: true;
+}
+
+.about-link:visited {
+    -fx-text-fill: -primary;
+    -fx-underline: false;
 }
 
 .about-footer {
