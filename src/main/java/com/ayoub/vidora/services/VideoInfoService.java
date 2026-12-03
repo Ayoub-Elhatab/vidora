@@ -45,6 +45,7 @@ public class VideoInfoService {
                 "--no-playlist",
                 "--no-warnings",
                 "--no-color",
+                "--encoding", "utf-8",
                 url);
 
         ProcessResult result = ProcessRunner.run(command, TIMEOUT);

@@ -251,6 +251,9 @@ public class DownloadJob implements Runnable {
                 "--no-simulate",
                 "--no-quiet",
                 "--progress",
+                // yt-dlp drops characters its output encoding cannot represent,
+                // which corrupts the file path Vidora parses back out.
+                "--encoding", "utf-8",
                 "--progress-template", PROGRESS_TEMPLATE,
                 "--ffmpeg-location", binaryLocator.ffmpeg(),
                 "-o", outputTemplate));

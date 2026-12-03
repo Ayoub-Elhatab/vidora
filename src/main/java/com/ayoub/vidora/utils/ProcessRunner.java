@@ -34,12 +34,12 @@ public final class ProcessRunner {
      * @param command the command and its arguments
      * @param timeout maximum time to wait before the process is destroyed
      * @return the exit code and the captured output
-     * @throws IOException when the process cannot be started
+     * @throws IOException          when the process cannot be started
      * @throws InterruptedException when the calling thread is interrupted
      */
     public static ProcessResult run(List<String> command, Duration timeout)
             throws IOException, InterruptedException {
-        Process process = new ProcessBuilder(command).start();
+        Process process = utf8ProcessBuilder(command).start();
 
         StringBuilder standardOutput = new StringBuilder();
         StringBuilder errorOutput = new StringBuilder();
@@ -66,7 +66,7 @@ public final class ProcessRunner {
      * @throws IOException when the process cannot be started
      */
     public static Process start(List<String> command) throws IOException {
-        return new ProcessBuilder(command)
+        return utf8ProcessBuilder(command)
                 .redirectErrorStream(true)
                 .start();
     }
@@ -127,5 +127,21 @@ public final class ProcessRunner {
         thread.setDaemon(true);
         thread.start();
         return thread;
+    }
+
+    /**
+     * Builds a process that writes UTF-8 whatever the system locale is.
+     * <p>
+     * Python falls back to the locale encoding when its output goes to a pipe
+     * rather than a console, which mangles the non ASCII characters in the file
+     * paths Vidora parses back out of the yt-dlp output.
+     *
+     * @param command the command and its arguments
+     * @return the configured builder
+     */
+    private static ProcessBuilder utf8ProcessBuilder(List<String> command) {
+        ProcessBuilder builder = new ProcessBuilder(command);
+        builder.environment().put("PYTHONIOENCODING", "utf-8");
+        return builder;
     }
 }
