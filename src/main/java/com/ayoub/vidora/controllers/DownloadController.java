@@ -6,6 +6,7 @@ import com.ayoub.vidora.dtos.DownloadRequest;
 import com.ayoub.vidora.enums.OutputFormat;
 import com.ayoub.vidora.models.DownloadItem;
 import com.ayoub.vidora.models.QualityOption;
+import com.ayoub.vidora.models.VideoFormat;
 import com.ayoub.vidora.models.VideoInfo;
 import com.ayoub.vidora.services.DownloadService;
 import com.ayoub.vidora.services.SettingsService;
@@ -104,13 +105,21 @@ public class DownloadController {
     @FXML
     private void fetchVideoInfo() {
         String url = urlField.getText() == null ? "" : urlField.getText().trim();
-        if (!UrlValidator.isValidYouTubeUrl(url)) {
-            Dialogs.error("Invalid URL", "Enter a valid YouTube video URL.");
+        if (!UrlValidator.isSupportedUrl(url)) {
+            Dialogs.error("Invalid URL",
+                    "Enter a video URL starting with http or https, for example a YouTube, "
+                            + "TikTok, Instagram or X link.");
             return;
         }
 
         setFetching(true);
         Task<VideoInfo> task = new Task<>() {
+            /**
+             * Runs the yt-dlp metadata lookup off the JavaFX thread.
+             *
+             * @return the parsed video information
+             * @throws Exception when yt-dlp fails or its output cannot be read
+             */
             @Override
             protected VideoInfo call() throws Exception {
                 return videoInfoService.fetch(url);
@@ -145,17 +154,30 @@ public class DownloadController {
 
     /**
      * Fills the preview, rebuilds the quality list from the formats the video
-     * offers and enables the download button.
+     * offers and enables the download button. Links that carry no video track,
+     * such as photo posts, are refused instead.
      *
      * @param info the metadata returned by yt-dlp
      */
     private void showVideo(VideoInfo info) {
+        boolean hasVideo = info.getFormats().stream().anyMatch(VideoFormat::hasVideo);
+        if (!hasVideo) {
+            Dialogs.error("No video in this link",
+                    "Vidora downloads video and audio. This link appears to contain only images.");
+            return;
+        }
+
         currentVideo = info;
 
         videoTitleLabel.setText(info.getTitle());
         channelLabel.setText(info.getChannel());
-        durationLabel.setText("Duration " + FormatUtils.formatDuration(info.getDurationSeconds()));
         loadThumbnail(info.getThumbnailUrl());
+
+        // Several sites report no duration, the label is hidden rather than showing 00:00.
+        boolean hasDuration = info.getDurationSeconds() > 0;
+        durationLabel.setText("Duration " + FormatUtils.formatDuration(info.getDurationSeconds()));
+        durationLabel.setVisible(hasDuration);
+        durationLabel.setManaged(hasDuration);
 
         List<QualityOption> options = new ArrayList<>();
         options.add(QualityOption.best());

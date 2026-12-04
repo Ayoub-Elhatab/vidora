@@ -3,6 +3,8 @@ package com.ayoub.vidora.utils;
 
 import java.awt.Desktop;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -72,5 +74,27 @@ public final class DesktopUtils {
         if (file == null || !Files.exists(file)) {
             throw new IOException("The file no longer exists on disk.");
         }
+    }
+
+    /**
+     * Opens a web address in the default browser.
+     *
+     * @param url the absolute http or https address
+     * @throws IOException when the address is unusable or the system has no
+     *                     browser to open it with
+     */
+    public static void openUrl(String url) throws IOException {
+        if (url == null || url.isBlank()) {
+            throw new IOException("The link is empty.");
+        }
+        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+            try {
+                Desktop.getDesktop().browse(new URI(url.trim()));
+                return;
+            } catch (URISyntaxException ex) {
+                throw new IOException("The link is not a valid address: " + url, ex);
+            }
+        }
+        throw new IOException("Opening links is not supported on this system.");
     }
 }

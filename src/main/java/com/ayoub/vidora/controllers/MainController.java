@@ -140,7 +140,9 @@ public class MainController {
         boolean hasWarning = !missing.isEmpty();
         if (hasWarning) {
             statusLabel.setText("Not found: " + String.join(" and ", missing)
-                    + ". Install it, add it to PATH or place it in the bin folder next to Vidora.");
+                    + ". Download it, then add it to PATH or set its full path in "
+                    + "the settings file of your user folder: .vidora/settings.json. "
+                    + "See the About page for the download links.");
         }
         warningBar.setVisible(hasWarning);
         warningBar.setManaged(hasWarning);

@@ -4,7 +4,8 @@
 </h1>
 
 <p align="center">
-  A clean desktop YouTube downloader for Windows, Linux and macOS.<br>
+  A clean desktop video downloader for Windows, Linux and macOS.<br>
+  YouTube, TikTok, Instagram, X and a thousand more sites.<br>
   Built with JavaFX and FXML, powered by yt-dlp and FFmpeg.
 </p>
 
@@ -21,7 +22,8 @@
 
 ## Features
 
-- Paste a YouTube URL, validate it and read the video metadata with yt-dlp
+- Paste a link from YouTube, TikTok, Instagram, X or any other site yt-dlp
+  supports, and read the metadata with yt-dlp
 - Preview with thumbnail, title, channel and duration
 - Quality list built from the resolutions the video actually offers
 - Output formats: MP4, MKV, WebM, and audio only MP3 or M4A
@@ -39,25 +41,36 @@
 
 - JDK 17 or newer
 - Maven 3.8 or newer
-- `yt-dlp` and `ffmpeg` reachable by the application
+- yt-dlp and FFmpeg (see below)
+- [Node.js](https://nodejs.org) or [Deno](https://deno.com) — required for YouTube,
+  which serves a JavaScript challenge that yt-dlp has to solve
 
 ### Getting the tools
 
+Vidora does not ship yt-dlp or FFmpeg — you install them yourself, which means
+you always run the version you choose and can update yt-dlp the moment a site
+changes.
+
 | Tool | Where |
 |------|-------|
-| yt-dlp | https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe |
+| yt-dlp | https://github.com/yt-dlp/yt-dlp/releases/latest |
 | FFmpeg (Windows) | https://www.gyan.dev/ffmpeg/builds/ — `ffmpeg-release-essentials.zip`, keep `bin\ffmpeg.exe` |
 
-Vidora looks for both executables in this order:
+The simplest setup is to drop both somewhere permanent and point Vidora at them
+in `~/.vidora/settings.json` (`%USERPROFILE%\.vidora\settings.json` on Windows):
 
-1. the paths stored in `~/.vidora/settings.json` (`ytDlpPath`, `ffmpegPath`)
-2. the application directory, and its `bin` subfolder — this is where a packaged
-   build finds the bundled copies
-3. `~/.vidora/bin`
-4. a `bin` folder next to the working directory — the easiest spot while developing
-5. the system `PATH`
+```json
+{
+  "ytDlpPath" : "C:/tools/yt-dlp.exe",
+  "ffmpegPath" : "C:/tools/ffmpeg.exe"
+}
+```
 
-A warning bar appears at the top of the window naming whichever tool was not found.
+Forward slashes avoid JSON escaping; `Paths.get` accepts them on Windows.
+
+**Keep yt-dlp current.** TikTok and Instagram extractors break far more often
+than YouTube's. If a download suddenly fails, replace `yt-dlp.exe` with the
+latest release before investigating anything else.
 
 ---
 
@@ -79,6 +92,28 @@ vidora/
 ```
 
 `bin/` is already in `.gitignore`.
+
+---
+
+## Troubleshooting
+
+**YouTube downloads fail with `HTTP Error 403: Forbidden`.** YouTube serves a
+JavaScript challenge that yt-dlp must solve to sign the media URLs. Install
+[Node.js](https://nodejs.org) or [Deno](https://deno.com) and make sure it is on
+your PATH, then restart Vidora. Check it is detected with:
+
+```bash
+yt-dlp -v <any youtube url> 2>&1 | findstr "JS runtimes"
+```
+
+**Downloads time out, especially TikTok.** Some ISPs use NAT64, which the
+backend yt-dlp uses for TikTok cannot fall back from. Disable IPv6 on your
+network adapter: **Win+R** → `ncpa.cpl` → right-click your adapter →
+**Properties** → untick **Internet Protocol Version 6 (TCP/IPv6)** → OK, then
+reconnect.
+
+**A site stopped working.** Replace `yt-dlp` with the latest release — extractors
+break whenever a site changes, and TikTok and Instagram break often.
 
 ---
 
